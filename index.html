@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drawing Duel</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Hot-seat sketch battle</p>
+          <h1 id="app-title">Drawing Duel</h1>
+        </div>
+        <section class="scoreboard" aria-label="Score tally">
+          <div class="score-pill">
+            <span>Round</span>
+            <strong id="round-count">1</strong>
+          </div>
+          <div class="score-pill">
+            <span>Player 1</span>
+            <strong id="player-one-score">0</strong>
+          </div>
+          <div class="score-pill">
+            <span>Player 2</span>
+            <strong id="player-two-score">0</strong>
+          </div>
+        </section>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <div class="phase-copy">
+          <p id="phase-kicker" class="phase-kicker">Player 1</p>
+          <h2 id="phase-title">Ready?</h2>
+          <p id="phase-message">Pass the device to Player 1.</p>
+        </div>
+
+        <section id="ready-panel" class="ready-panel">
+          <button id="primary-action" class="primary-action" type="button">Player 1 Ready</button>
+        </section>
+
+        <section id="draw-panel" class="draw-panel" hidden>
+          <div class="draw-status" aria-label="Drawing turn status">
+            <div>
+              <span class="label">Prompt</span>
+              <strong id="prompt-text">Cat</strong>
+            </div>
+            <div class="timer" aria-label="Time remaining">
+              <span id="timer-text">15.0</span>
+              <span>sec</span>
+            </div>
+          </div>
+
+          <div class="timer-track" aria-hidden="true">
+            <div id="timer-fill" class="timer-fill"></div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="drawing-canvas" aria-label="Drawing canvas"></canvas>
+          </div>
+
+          <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+            <button id="brush-tool" class="tool-button is-active" type="button" aria-pressed="true">Brush</button>
+            <button id="eraser-tool" class="tool-button" type="button" aria-pressed="false">Eraser</button>
+            <button id="clear-canvas" class="tool-button" type="button">Clear</button>
+          </div>
+        </section>
+
+        <section id="judge-panel" class="judge-panel" hidden>
+          <div class="judge-heading">
+            <span class="label">Prompt</span>
+            <strong id="judge-prompt">Cat</strong>
+          </div>
+          <div class="drawing-comparison">
+            <figure>
+              <figcaption>Player 1</figcaption>
+              <img id="player-one-drawing" alt="Player 1 drawing">
+            </figure>
+            <figure>
+              <figcaption>Player 2</figcaption>
+              <img id="player-two-drawing" alt="Player 2 drawing">
+            </figure>
+          </div>
+          <div class="judge-actions" aria-label="Winner selection">
+            <button class="winner-button" type="button" data-winner="1">Player 1 Wins</button>
+            <button class="winner-button" type="button" data-winner="2">Player 2 Wins</button>
+          </div>
+        </section>
+
+        <section id="result-panel" class="result-panel" hidden>
+          <p class="label">Round result</p>
+          <h3 id="winner-text">Player 1 wins the round.</h3>
+          <p id="score-summary">Player 1: 1 / Player 2: 0</p>
+          <button id="another-round" class="primary-action" type="button">Another Round</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
